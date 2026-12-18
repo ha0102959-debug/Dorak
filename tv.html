@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Dorak (دورك) — شاشة صالة الانتظار</title>
+  <link rel="icon" type="image/svg+xml" href="assets/dorak-icon.svg" />
+
+  <!-- خط Cairo العربي العصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- تنسيقات Dorak المخصصة -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/icons.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-[#0F172A] antialiased selection:bg-teal-500/20">
+
+  <!-- الشريط العلوي لشاشة صالة الانتظار -->
+  <header class="glass-nav px-5 sm:px-8 py-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <!-- شعار Dorak البارز + اسم العيادة والدكتور -->
+      <div class="flex items-center gap-4">
+        <div class="dorak-brand-badge w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-2 flex items-center justify-center shrink-0">
+          <img
+            src="assets/dorak-icon.svg"
+            alt="شعار Dorak"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="dorak-wordmark text-xl sm:text-2xl font-black tracking-tight leading-none">Dorak</span>
+            <span class="text-slate-300">|</span>
+            <h1 id="tv-clinic-name" class="text-lg sm:text-2xl font-black text-[#0D9488]">—</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 mt-0.5">
+            <span id="tv-doctor-name" class="font-bold text-slate-700">—</span>
+            <span class="text-slate-300">•</span>
+            <span id="tv-clinic-specialty">—</span>
+            <span id="tv-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم الهادئة (الصوت / ملء الشاشة / الوضع الليلي / الخروج) -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          id="tv-sound-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-200 text-xs font-bold text-[#0F172A] transition cursor-pointer"
+          title="تفعيل أو كتم صوت تنبيه النداء"
+        >
+          <span id="tv-sound-icon" class="inline-flex items-center text-[#0D9488]"></span>
+          <span id="tv-sound-label" class="hidden sm:inline">الصوت مفعّل</span>
+        </button>
+
+        <button
+          id="tv-fullscreen-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-200 text-xs font-bold text-[#0F172A] transition cursor-pointer"
+          title="تبديل وضع ملء الشاشة"
+        >
+          <span id="tv-fullscreen-icon" class="inline-flex items-center text-[#0D9488]"></span>
+          <span id="tv-fullscreen-label" class="hidden sm:inline">ملء الشاشة</span>
+        </button>
+
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-200 text-[#0F172A] text-xs font-bold transition cursor-pointer"
+          title="التبديل إلى الوضع الليلي"
+        >
+          <span data-theme-icon class="inline-flex items-center"></span>
+          <span data-theme-label class="hidden md:inline">ليلي</span>
+        </button>
+
+        <button
+          id="tv-exit-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          title="الخروج من شاشة صالة الانتظار والعودة للوحة التحكم"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>العودة للوحة التحكم</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- منطقة العرض الرئيسية -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-8 flex flex-col justify-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- البطاقة الرئيسية: الرقم الحالي داخل غرفة الكشف -->
+      <section class="lg:col-span-7 glass-dark rounded-[2rem] text-white p-8 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <!-- علامة مائية خفيفة لشعار Dorak على شاشة الانتظار -->
+        <img
+          src="assets/dorak-icon.svg"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none select-none opacity-[0.06] absolute -bottom-14 -left-14 w-72 h-72 object-contain"
+        />
+        <!-- إشعار لحظي عند نداء رقم جديد -->
+        <div
+          id="tv-call-banner"
+          class="hidden absolute top-5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#10B981] text-white text-xs sm:text-sm font-extrabold shadow-lg inline-flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <span>نداء جديد — يرجى التوجه لغرفة الكشف</span>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-sm font-bold mb-6">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] live-dot"></span>
+          <span>الرقم الحالي داخل غرفة الكشف</span>
+        </div>
+
+        <!-- حلقة الرقم الضخم مع النبض الهادئ -->
+        <div
+          id="tv-current-ring"
+          class="tv-number-ring w-48 h-48 sm:w-68 sm:h-68 lg:w-76 lg:h-76 rounded-full bg-white/10 backdrop-blur-md border-2 border-emerald-400/45 flex flex-col items-center justify-center px-6"
+        >
+          <span class="text-xs sm:text-sm font-bold text-teal-200 tracking-wide mb-1">رقم الدور</span>
+          <div
+            id="tv-current-number"
+            class="text-6xl sm:text-8xl lg:text-[7.5rem] font-black leading-none text-[#10B981] tracking-tight"
+          >
+            #—
+          </div>
+        </div>
+
+        <div class="mt-7 space-y-1.5">
+          <div id="tv-current-patient" class="text-2xl sm:text-3xl font-extrabold text-white">—</div>
+          <p id="tv-current-sub" class="text-sm text-slate-300">يرجى التوجه إلى غرفة الكشف الآن</p>
+        </div>
+      </section>
+
+      <!-- القائمة الجانبية: الأرقام القادمة في الانتظار -->
+      <section class="lg:col-span-5 glass-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200/70">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div>
+                <h2 class="text-lg sm:text-xl font-black text-[#0F172A]">الأرقام القادمة</h2>
+                <p class="text-xs text-slate-500">يرجى الاستعداد عند اقتراب رقمك</p>
+              </div>
+            </div>
+            <span id="tv-waiting-pill" class="px-3 py-1 rounded-full bg-teal-50 text-[#0D9488] border border-teal-200 text-xs font-extrabold">
+              0 في الانتظار
+            </span>
+          </div>
+
+          <!-- قائمة أول 4 مرضى في الانتظار -->
+          <div id="tv-upcoming-list" class="space-y-3"></div>
+        </div>
+
+        <!-- ملخص سرعة الطابور -->
+        <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs sm:text-sm text-slate-600">
+          <span class="inline-flex items-center gap-1.5 font-semibold">
+            <svg class="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>متوسط وقت الكشف</span>
+          </span>
+          <span id="tv-avg-minutes" class="font-extrabold text-[#0F172A]">— دقيقة</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- الشريط السفلي الأنيق (الوقت الحالي + تنبيه لطيف للمرضى) -->
+  <footer class="glass-nav border-t border-white/80 px-5 sm:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-[#10B981] live-dot shrink-0"></span>
+        <span>يرجى التوجه لغرفة الكشف فور ظهور رقمكم على الشاشة — يمكنكم متابعة دوركم أيضاً من الهاتف عبر منصة Dorak</span>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="tv-date" class="text-xs text-slate-500 font-semibold">—</span>
+        <span class="text-slate-300">|</span>
+        <span id="tv-clock" class="text-base sm:text-lg font-black text-[#0F172A] tabular-nums" dir="ltr">—</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ملفات الجافاسكريبت -->
+  <script src="js/mockData.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="dorakTealGrad" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <!-- حرف D المميز مع فتحة النبض في المنتصف -->
+  <path
+    d="M28 45V26C28 22.686 30.686 20 34 20H57C76.5 20 92.8 32.8 97.6 50.2"
+    stroke="url(#dorakTealGrad)"
+    stroke-width="10.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M28 75V94C28 97.314 30.686 100 34 100H57C76.5 100 92.8 87.2 97.6 69.8"
+    stroke="url(#dorakTealGrad)"
+    stroke-width="10.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- خط نبض القلب داخل حرف D -->
+  <path
+    d="M16 60H36L46 39L59 80L70 60H85"
+    stroke="url(#dorakTealGrad)"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- النقطة الخضراء الحية المميزة لدورك -->
+  <circle cx="99" cy="60" r="7.5" fill="#10B981"/>
+</svg>

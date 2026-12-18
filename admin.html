@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Dorak (دورك) — لوحة تحكم المدير العام (Super Admin)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/dorak-icon.svg" />
+
+  <!-- خط Cairo العربي العصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- تنسيقات Dorak المخصصة -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/icons.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body class="min-h-screen flex flex-col text-[#0F172A] antialiased">
+
+  <!-- الشريط العلوي الزجاجي للمدير العام -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="dorak-brand-badge w-11 h-11 rounded-2xl p-1.5 flex items-center justify-center shrink-0">
+            <img src="assets/dorak-icon.svg" alt="شعار Dorak" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="dorak-wordmark text-xl font-black leading-none">Dorak</span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold bg-[#0F172A] text-white px-2.5 py-0.5 rounded-full">
+                <svg class="w-3 h-3 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                <span>المدير العام</span>
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">إدارة المنصة، اعتماد العيادات، ومراقبة الإيرادات</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div id="navbar-auth-slot" class="inline-flex items-center"></div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-[#10B981] live-dot"></span>
+          مراقبة حية
+        </span>
+
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-200 text-[#0F172A] text-xs font-bold transition cursor-pointer"
+          title="التبديل إلى الوضع الليلي"
+        >
+          <span data-theme-icon class="inline-flex items-center"></span>
+          <span data-theme-label class="hidden sm:inline">ليلي</span>
+        </button>
+
+        <a
+          href="index.html"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-200 text-xs font-bold text-[#0F172A] transition"
+        >
+          <svg class="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="hidden md:inline">بوابة المريض</span>
+        </a>
+
+        <a
+          href="dashboard.html"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-200 text-xs font-bold text-[#0F172A] transition"
+        >
+          <svg class="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+          <span class="hidden md:inline">لوحة العيادات</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- شاشة تسجيل دخول المدير العام (تظهر إذا لم يكن مسجلاً كـ Admin) -->
+  <section id="admin-guard-screen" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-card rounded-3xl p-7 space-y-5 animate-fade-up">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-[#0F172A] text-[#10B981] flex items-center justify-center mx-auto shadow-md">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        </div>
+        <h1 class="text-2xl font-black text-[#0F172A]">دخول المدير العام (Super Admin)</h1>
+        <p class="text-xs text-slate-600">هذه اللوحة مخصصة لإدارة منصة Dorak ومراجعة واعتماد العيادات.</p>
+      </div>
+
+      <div id="admin-login-error" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+      <form id="admin-login-form" class="space-y-3.5">
+        <div>
+          <label for="admin-email-input" class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني للمدير</label>
+          <input id="admin-email-input" type="email" required value="admin@dorak.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0D9488]" />
+        </div>
+        <div>
+          <label for="admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور</label>
+          <input id="admin-pass-input" type="password" required placeholder="أدخل كلمة مرور المدير العام" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0D9488]" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-extrabold text-sm shadow-sm transition cursor-pointer">
+          دخول إلى لوحة المدير العام
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي للوحة المدير العام -->
+  <main id="admin-main-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- ترويسة ترحيبية -->
+    <section class="glass-dark rounded-3xl text-white p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-[#10B981] live-dot"></span>
+          <span>مركز القيادة العام لمنصة Dorak</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black">ملخص أداء المنصة وإدارة العيادات</h1>
+        <p class="text-sm text-slate-300">راجع طلبات انضمام العيادات الجديدة، تابع العمولات والمدفوعات الأونلاين، وراقب الحجوزات لحظة بلحظة.</p>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button
+          id="admin-reset-demo-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>إعادة ضبط البيانات</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 كروت إحصائيات عامة للمنصة (Global KPIs) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card glass-card-hover rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-600">إجمالي العيادات المسجلة</span>
+          <span class="w-9 h-9 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+          </span>
+        </div>
+        <div id="global-total-clinics" class="text-3xl font-black text-[#0F172A]">0</div>
+        <div id="global-clinics-breakdown" class="text-xs text-slate-600 mt-1">مفعّلة: 0 • قيد المراجعة: 0</div>
+      </div>
+
+      <div class="glass-card glass-card-hover rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-600">إجمالي الحجوزات بالمنصة</span>
+          <span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#10B981] flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+          </span>
+        </div>
+        <div id="global-total-bookings" class="text-3xl font-black text-[#0D9488]">0</div>
+        <div id="global-waiting-now" class="text-xs text-slate-600 mt-1">في الانتظار حالياً: 0 مريض</div>
+      </div>
+
+      <div class="glass-card glass-card-hover rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-600">إجمالي عمولة Dorak (5%)</span>
+          <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-1">
+          <span id="global-commission" class="text-3xl font-black text-amber-600">0</span>
+          <span class="text-xs font-bold text-slate-500">ج.م</span>
+        </div>
+        <div id="global-gross-total" class="text-xs text-slate-600 mt-1">من إجمالي حجوزات: 0 ج.م</div>
+      </div>
+
+      <div class="glass-card glass-card-hover rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-600">إجمالي المحصل أونلاين</span>
+          <span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#10B981] flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-1">
+          <span id="global-online-gross" class="text-3xl font-black text-[#10B981]">0</span>
+          <span class="text-xs font-bold text-slate-500">ج.م</span>
+        </div>
+        <div class="text-xs text-slate-600 mt-1">مدفوعات إلكترونية عبر المنصة</div>
+      </div>
+    </section>
+
+    <!-- إدارة العيادات والموافقات (Clinic Approvals) -->
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-white/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-black text-[#0F172A]">إدارة العيادات والموافقات</h2>
+          <p class="text-xs text-slate-600 mt-0.5">العيادات الجديدة تبدأ بحالة "قيد المراجعة" ولا تستقبل حجوزات حتى توافق عليها</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-admin-filter="all" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white transition cursor-pointer">
+            الكل
+          </button>
+          <button data-admin-filter="pending" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/75 text-slate-700 border border-slate-200 transition cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+            <span>قيد المراجعة (<span id="pending-count-pill">0</span>)</span>
+          </button>
+          <button data-admin-filter="approved" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/75 text-slate-700 border border-slate-200 transition cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+            <span>مفعّلة</span>
+          </button>
+          <button data-admin-filter="suspended" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/75 text-slate-700 border border-slate-200 transition cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-[#EF4444]"></span>
+            <span>موقوفة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-right text-sm whitespace-nowrap">
+          <thead class="bg-white/50 text-slate-600 text-xs font-bold border-b border-white/70">
+            <tr>
+              <th class="py-3.5 px-5">العيادة والتخصص</th>
+              <th class="py-3.5 px-5">الدكتور والمنطقة</th>
+              <th class="py-3.5 px-5">سعر الكشف</th>
+              <th class="py-3.5 px-5">حالة الاعتماد</th>
+              <th class="py-3.5 px-5">الإيراد / عمولة Dorak</th>
+              <th class="py-3.5 px-5 text-left">إجراءات الإدارة</th>
+            </tr>
+          </thead>
+          <tbody id="admin-clinics-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-clinics-empty" class="hidden py-10 text-center text-xs text-slate-500">
+        لا توجد عيادات مطابقة لهذا الفلتر حالياً.
+      </div>
+    </section>
+
+    <!-- مراقبة جميع الحجوزات والمدفوعات الأخيرة على مستوى المنصة -->
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-white/70 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-black text-[#0F172A]">مراقبة الحجوزات والمدفوعات الأخيرة</h2>
+          <p class="text-xs text-slate-600 mt-0.5">بث حي لكل الحجوزات والمدفوعات على مستوى المنصة بالكامل</p>
+        </div>
+        <span id="admin-tx-total-badge" class="text-xs font-bold text-slate-500">0 عملية</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-right text-sm whitespace-nowrap">
+          <thead class="bg-white/50 text-slate-600 text-xs font-bold border-b border-white/70">
+            <tr>
+              <th class="py-3.5 px-5">المريض / الدور</th>
+              <th class="py-3.5 px-5">العيادة</th>
+              <th class="py-3.5 px-5">قيمة الكشف</th>
+              <th class="py-3.5 px-5">طريقة الدفع</th>
+              <th class="py-3.5 px-5">عمولة Dorak (5%)</th>
+              <th class="py-3.5 px-5">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tx-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-tx-empty" class="hidden py-10 text-center text-xs text-slate-500">
+        لا توجد حجوزات أو مدفوعات مسجلة بعد.
+      </div>
+    </section>
+  </main>
+
+  <!-- إشعار Toast -->
+  <div id="admin-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl text-white text-sm font-bold shadow-xl animate-fade-up">
+    <span id="admin-toast-text"></span>
+  </div>
+
+  <!-- ملفات الجافاسكريبت -->
+  <script src="js/mockData.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
